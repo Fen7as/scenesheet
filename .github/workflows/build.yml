@@ -54,6 +54,10 @@ jobs:
           grep -n 'android:label' android/app/src/main/AndroidManifest.xml
           grep -q 'android:label="SceneSheet"' android/app/src/main/AndroidManifest.xml
 
+      - name: Enable Android "Open with" (ACTION_VIEW)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: dart run tool/android_open_with.dart
+
       - name: Install Android SDK 36
         run: |
           yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses || true
