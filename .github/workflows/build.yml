@@ -30,10 +30,19 @@ jobs:
       - name: Prepare project
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          flutter create --platforms=android .
+          flutter create --platforms=android --org com.example --project-name scenesheet .
           rm -f test/widget_test.dart
           rm -f pubspec.lock
           flutter pub get
+
+      - name: Verify application ID is unchanged (com.example.scenesheet)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          # Every earlier build ran plain `flutter create --platforms=android .` (default org com.example,
+          # project name scenesheet) -> com.example.scenesheet. The flags above make that explicit; this step fails the build on any change.
+          grep -n "applicationId\|namespace" android/app/build.gradle* || true
+          grep -E 'applicationId' android/app/build.gradle* | grep -q '"com.example.scenesheet"'
+          grep -E 'namespace' android/app/build.gradle* | grep -q '"com.example.scenesheet"'
 
       - name: Verify dependencies
         working-directory: ${{ env.PROJECT_DIR }}
